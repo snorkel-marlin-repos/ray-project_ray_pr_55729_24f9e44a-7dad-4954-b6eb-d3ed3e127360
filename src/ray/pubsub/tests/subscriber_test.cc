@@ -121,8 +121,6 @@ class MockWorkerClient : public pubsub::SubscriberClientInterface {
 
   int GetNumberOfInFlightLongPollingRequests() { return long_polling_callbacks.size(); }
 
-  std::string DebugString() const override { return ""; }
-
   ~MockWorkerClient(){};
 
   std::deque<rpc::ClientCallback<rpc::PubsubLongPollingReply>> long_polling_callbacks;
@@ -130,7 +128,7 @@ class MockWorkerClient : public pubsub::SubscriberClientInterface {
   std::queue<rpc::PubsubCommandBatchRequest> requests_;
   int64_t sequence_id_ = 0;
   int64_t max_processed_sequence_id_ = 0;
-  std::string publisher_id_ = UniqueID::FromRandom().Binary();
+  std::string publisher_id_ = pubsub::PublisherID::FromRandom().Binary();
 };
 
 namespace pubsub {

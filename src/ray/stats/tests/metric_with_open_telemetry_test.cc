@@ -14,14 +14,14 @@
 
 #include "gtest/gtest.h"
 #include "ray/common/ray_config.h"
-#include "ray/observability/open_telemetry_metric_recorder.h"
 #include "ray/stats/metric.h"
+#include "ray/telemetry/open_telemetry_metric_recorder.h"
 
 namespace ray {
-namespace observability {
+namespace telemetry {
 
 using namespace std::literals;
-using OpenTelemetryMetricRecorder = ray::observability::OpenTelemetryMetricRecorder;
+using OpenTelemetryMetricRecorder = ray::telemetry::OpenTelemetryMetricRecorder;
 using StatsConfig = ray::stats::StatsConfig;
 using TagsMap = absl::flat_hash_map<std::string, std::string>;
 
@@ -233,5 +233,5 @@ INSTANTIATE_TEST_SUITE_P(
                          {"Tag2", "Value5"}},
                         /*expected_value=*/82.0}));
 
-}  // namespace observability
+}  // namespace telemetry
 }  // namespace ray
