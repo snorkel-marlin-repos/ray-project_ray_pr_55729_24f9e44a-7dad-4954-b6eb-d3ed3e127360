@@ -126,7 +126,6 @@ scripts/nodes.txt
 .idea/**/tasks.xml
 .idea/dictionaries
 .llvm-local.bazelrc
-.user.bazelrc
 .aider*
 
 # Sensitive or high-churn files:
